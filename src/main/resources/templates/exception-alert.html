@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>🚨 Exception Alert</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: #f7f9fc;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 25px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #e63946;
+            border-bottom: 2px solid #e63946;
+            padding-bottom: 8px;
+        }
+
+        .info {
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-left: 4px solid #1d3557;
+            font-size: 14px;
+        }
+
+        .stacktrace {
+            background-color: #0b132b;
+            color: #f1faee;
+            font-family: "Courier New", monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: #777;
+            margin-top: 30px;
+        }
+
+        .highlight {
+            color: #1d3557;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🚨 Exception Alert</h2>
+
+    <div class="info">
+        <p><strong>Type:</strong> <span class="highlight" th:text="${exceptionType}"></span></p>
+        <p><strong>Message:</strong> <span th:text="${message}"></span></p>
+        <p><strong>Cause:</strong> <span th:text="${cause}"></span></p>
+        <p><strong>Time:</strong> <span th:text="${timestamp}"></span></p>
+    </div>
+
+    <h3>🧩 Stack Trace:</h3>
+    <div class="stacktrace" th:text="${stackTrace}"></div>
+
+    <div class="footer">
+        <p>© <span th:text="${year}"></span> E-commerce System | Auto-generated exception alert</p>
+    </div>
+</div>
+</body>
+</html>
