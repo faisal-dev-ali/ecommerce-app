@@ -31,6 +31,7 @@ public enum ErrorCode {
 
     // 🔹 Product-Specific Errors
     PRODUCT_NOT_FOUND("PROD_404", "Product not found", HttpStatus.NOT_FOUND),
+    USER_NOT_FOUND("USER_4004", "User not found", HttpStatus.NOT_FOUND),
     PRODUCT_EXISTS("PROD_409", "Product already exists", HttpStatus.CONFLICT),
 
     // 🔹 Server & Database Errors

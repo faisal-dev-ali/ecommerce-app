@@ -119,4 +119,29 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 
+    @ExceptionHandler(DuplicateResourceException.class)
+    public ResponseEntity<ServiceResponse<?>> handleDuplicateResourceException(DuplicateResourceException ex) {
+        ServiceResponse<?> response = ServiceResponse.error(ErrorCode.DUPLICATE.getCode(), ErrorCode.DUPLICATE.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ServiceResponse<?>> handleResourceNotFoundException(ResourceNotFoundException e) {
+        ServiceResponse<?> response = ServiceResponse.error(ErrorCode.USER_NOT_FOUND.getCode(), ErrorCode.NOT_FOUND.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ServiceResponse<?>> handleInvalidCredentialsException(InvalidCredentialsException ex) {
+        ServiceResponse<?> response = ServiceResponse.error(ErrorCode.INVALID_REQUEST.getCode(), ErrorCode.INVALID_REQUEST.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<ServiceResponse<?>> invalidTokenException(InvalidTokenException ex) {
+        ServiceResponse<?> response = ServiceResponse.error(ex.getErrorCode(), ex.getMessage());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+    }
+
+
 }

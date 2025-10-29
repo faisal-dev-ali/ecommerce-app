@@ -13,7 +13,6 @@ public class UserMapper {
         user.setName(userDTO.getName());
         user.setEmail(userDTO.getEmail());
         user.setMobile(userDTO.getMobile());
-        user.setPassword(userDTO.getPassword()); // only if present in DTO
 
         return user;
     }
@@ -23,11 +22,10 @@ public class UserMapper {
 
         UserDTO dto = new UserDTO();
         dto.setId(user.getId());
+        user.setCustomerId(user.getCustomerId());
         dto.setName(user.getName());
         dto.setEmail(user.getEmail());
         dto.setMobile(user.getMobile());
-        dto.setCreatedAt(user.getCreatedAt());
-        dto.setUpdatedAt(user.getUpdatedAt());
         // do NOT include password in DTO for responses
         return dto;
     }

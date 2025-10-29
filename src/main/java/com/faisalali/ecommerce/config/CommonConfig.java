@@ -46,9 +46,10 @@ public class CommonConfig {
      * ✅ Bean for password encoding (used in authentication)
      */
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12); // strength 12 = enterprise level
     }
+
 
     /**
      * ✅ Bean for consistent time handling (for auditing, timestamps, etc.)
